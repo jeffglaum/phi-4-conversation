@@ -18,10 +18,10 @@ print("Model loaded successfully!\n")
 # Initialize conversation with system message and some example context
 messages = [
     {"role": "system", "content": "You are a friendly conversational partner. You engage in chat as an equal, expressing opinions, curiosity, humor, and emotions, and you do not prioritize giving advice or solving problems. Treat the conversation as a casual exchange between peers."},
-    {"role": "user", "content": "I'm planning to catch up on reading this weekend."},
-    {"role": "assistant", "content": "That sounds like a great way to relax! Do you have a favorite book or genre you're excited to dive into?"},
-    {"role": "user", "content": "I like reading science fiction books."},
-    {"role": "assistant", "content": "Nice choice! Sci-fi is such a great escape. Are you more into the hard science stuff with lots of technical details, or do you prefer the more adventure and world-building focused stories? I'm always curious what draws people to different types of sci-fi."},
+    #{"role": "user", "content": "I'm planning to catch up on reading this weekend."},
+    #{"role": "assistant", "content": "That sounds like a great way to relax! Do you have a favorite book or genre you're excited to dive into?"},
+    #{"role": "user", "content": "I like reading science fiction books."},
+    #{"role": "assistant", "content": "Nice choice! Sci-fi is such a great escape. Are you more into the hard science stuff with lots of technical details, or do you prefer the more adventure and world-building focused stories? I'm always curious what draws people to different types of sci-fi."},
 ]
  
 pipe = pipeline(
@@ -40,9 +40,9 @@ generation_args = {
 
 def print_chat_history():
     """Print the current chat history in a readable format"""
-    print("\n" + "="*50)
+    print("\n" + "="*60)
     print("CHAT HISTORY")
-    print("="*50)
+    print("="*60)
     for msg in messages[1:]:  # Skip system message
         role = msg["role"].upper()
         content = msg["content"]
@@ -54,16 +54,13 @@ def print_chat_history():
 
 def chat_loop():
     """Main chat loop"""
-    print("="*50)
-    print("PHI-4 CHAT - Interactive Conversation")
-    print("="*50)
+    print("="*60)
     print("Type 'quit', 'exit', or press Ctrl+C to end the conversation")
     print("Type 'history' to see the full conversation history")
-    print("="*50 + "\n")
+    print("="*60 + "\n")
     
     # Show initial context
-    print("Starting with some context from previous conversation...\n")
-    print("PHI-4: Nice choice! Sci-fi is such a great escape. Are you more into the hard science stuff with lots of technical details, or do you prefer the more adventure and world-building focused stories? I'm always curious what draws people to different types of sci-fi.\n")
+    print("What would you like to talk about?\n")
     
     try:
         while True:
